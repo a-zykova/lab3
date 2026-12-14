@@ -41,7 +41,10 @@ void runAcceptanceScenarios(ShopFacade& facade) {
         "remove product 1",       // Ошибка: товар зарезервирован в заказе №3
         "confirm payment 3",
         "confirm payment 3",      // Ошибка: повторная оплата запрещена
+        "change price 1 2000",    // Меняем цену в каталоге ПОСЛЕ оплаты заказа №3
         "show orders",
+                 
+
 
         // 5. Сценарий Г (Атомарность при нехватке 2-й позиции)
         "create order \"Олег\" 2:1,1:10 courier RU", // 2-й позиции не хватает -> 1-я не резервируется!

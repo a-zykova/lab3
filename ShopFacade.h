@@ -139,9 +139,16 @@ public:
     }
 
     void removeProduct(int id) {
+        if (!mainWarehouse_.findById(id)) {
+            throw std::invalid_argument("Товар с ID=" + std::to_string(id) + " не найден на складе");
+        }
+        if (mediator_.hasActiveReservations(id)) {
+            throw std::logic_error("Нельзя удалить товар ID=" + std::to_string(id) + ": есть активные резервы в заказах");
+        }
         mainWarehouse_.removeById(id);
         std::cout << "[OK] Товар ID=" << id << " удалён со склада\n";
     }
+
 
     void showProducts() const {
         std::cout << "\n--- КАТАЛОГ ОСНОВНОГО СКЛАДА (через WarehouseIterator ЛР №1) ---\n";
