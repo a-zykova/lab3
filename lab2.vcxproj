@@ -134,6 +134,7 @@
     <ClInclude Include="attributes\Weight.h" />
     <ClInclude Include="OrderSystem.h" />
     <ClInclude Include="products\Product.h" />
+    <ClInclude Include="ShopMediator.h" />
     <ClInclude Include="StoreDomain.h" />
     <ClInclude Include="warehouse\warehouse\Factories.h" />
     <ClInclude Include="warehouse\warehouse\Products.h" />
