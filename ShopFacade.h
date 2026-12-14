@@ -10,8 +10,6 @@
 
 class ShopFacade;
 
-
-// (Pattern Command)
 class ICommand {
 public:
     virtual ~ICommand() = default;
@@ -37,7 +35,6 @@ public:
     }
 };
 
-// (Pattern Facade)
 class ShopFacade {
 private:
     Warehouse& mainWarehouse_;
@@ -70,7 +67,7 @@ public:
         }
     }
 
-    //  Операции с товарами (делегируют в Warehouse и фабрики ЛР №1) 
+    // --- 1. Операции с товарами (делегируют в Warehouse и фабрики ЛР №1) ---
     void addProduct(const std::string& type, const std::string& name,
         int priceRub, double weightKg, int qty) {
         if (priceRub < 0) throw std::invalid_argument("Цена не может быть отрицательной");
@@ -89,12 +86,12 @@ public:
                 "'. Доступны: Smartphone, Laptop, TShirt, Jacket, Milk, Bread");
         }
 
-        // Примечание: если в ЛР №1 Weight принимает int (в граммах или кг), приводим аккуратно:
         auto product = factory->createProduct(
+            Product::nextId_,
             name,
-            Price(priceRub),
-            Quantity(qty),
-            Weight(static_cast<int>(weightKg)) // Если Weight хранит граммы, замените на static_cast<int>(weightKg * 1000)
+            priceRub,
+            qty,
+            weightKg
         );
         int id = product->getId();
         mainWarehouse_.addProduct(std::move(product));
@@ -136,14 +133,13 @@ public:
             throw std::invalid_argument("Склад назначения №" + std::to_string(targetWarehouseId) + " не найден");
         }
 
-        // Используем штатный перенос из ЛР №1 (Product::transferTo) и удаляем со старого склада
         p->transferTo(*whIt->second);
         mainWarehouse_.removeById(id);
         std::cout << "[OK] Товар ID=" << id << " перемещён на склад №" << targetWarehouseId << "\n";
     }
 
     void removeProduct(int id) {
-        mainWarehouse_.removeById(id); // Внутри проверит отсутствие активного резерва
+        mainWarehouse_.removeById(id);
         std::cout << "[OK] Товар ID=" << id << " удалён со склада\n";
     }
 

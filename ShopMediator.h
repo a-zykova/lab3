@@ -42,8 +42,10 @@ public:
 
     // ѕозвол€ет зарегистрировать подарочную акцию на конкретный существующий товар
     void registerGiftPromotion(const std::string& code, const Product& giftProduct) {
-        promotions_[code] = std::make_shared<GiftItemPromotion>(giftProduct);
+        std::shared_ptr<Product> clonedGift(giftProduct.clone());
+        promotions_[code] = std::make_shared<GiftItemPromotion>(clonedGift);
     }
+
 
     // 1. јтомарное создание заказа 
     int createOrder(const std::string& customer,
