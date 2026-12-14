@@ -132,6 +132,7 @@
     <ClInclude Include="attributes\Price.h" />
     <ClInclude Include="attributes\Quantity.h" />
     <ClInclude Include="attributes\Weight.h" />
+    <ClInclude Include="CommandsAndHandlers.h" />
     <ClInclude Include="OrderSystem.h" />
     <ClInclude Include="products\Product.h" />
     <ClInclude Include="ShopFacade.h" />
