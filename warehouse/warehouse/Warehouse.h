@@ -2,12 +2,15 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include <unordered_map>
+#include <stdexcept>
 #include "Products.h"
 
 class Warehouse {
 private:
     std::vector<std::unique_ptr<Product>> products_;
     size_t maxSize_;
+    std::unordered_map<int, int> reserved_; 
 
 public:
     explicit Warehouse(size_t maxSize);
@@ -25,7 +28,12 @@ public:
     std::vector<Product*> findByPrice(const Price& price) const;
     size_t size() const { return products_.size(); }
 
-  
+    int getReservedQuantity(int id) const;
+    int getAvailableQuantity(int id) const;
+    void reserve(int id, int qty);
+    void releaseReserve(int id, int qty);
+    void commitReserve(int id, int qty);
+
     class WarehouseIterator {
     private:
         std::vector<std::unique_ptr<Product>>::iterator current_;
